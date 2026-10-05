@@ -1,0 +1,627 @@
+/*
+ * EnablerMinds login theme.
+ * Loaded after PatternFly and the parent theme's login.css (see theme.properties),
+ * so rules here override both. --primary / --primary-hover / --bg-url are set
+ * per client in template.ftl.
+ */
+
+:root {
+  --em-bg:         #121729;
+  --em-card:       rgba(15, 21, 38, .6);
+  --em-input:      #0f1526;
+  --em-surface:    #1a2236;
+  --em-border:     rgba(255, 255, 255, .12);
+  --em-text:       #eeeeee;
+  --em-text-muted: rgba(255, 255, 255, .6);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body.em-body {
+  background-color: var(--em-bg);
+  color: var(--em-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+  position: relative;
+}
+
+body.em-body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: var(--bg-url);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.login-card {
+  position: relative;
+  z-index: 1;
+  background-color: var(--em-card);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border-radius: 14px;
+  padding: 30px 20px;
+  width: 460px;
+  max-width: 100%;
+  text-align: center;
+  box-shadow: 4px 6px 10px rgba(0, 0, 0, .1);
+}
+
+/* ── Logo ── */
+.logo {
+  margin-bottom: 28px;
+}
+.logo img {
+  max-width: 100%;
+  max-height: 82px;
+}
+
+/* ── Heading ── */
+.brand {
+  color: #fff;
+  margin-bottom: 24px;
+}
+.brand h1 {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0;
+  color: #fff;
+}
+/* Page titles on non-login pages are sentences, not a brand name */
+body.em-body:not(.em-login) .brand h1 {
+  font-size: 22px;
+  font-weight: 600;
+}
+.brand-sub {
+  font-size: 18px;
+  font-weight: 200;
+  font-style: italic;
+  margin: -12px 0 28px;
+  color: var(--em-text-muted);
+}
+.required-hint {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--em-text-muted);
+}
+.required {
+  color: var(--primary, #FD6262);
+}
+
+/* Re-authentication: "user@example.com  ↺" in place of the title */
+.attempted-username {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 500;
+}
+.attempted-username a {
+  color: var(--primary, #FD6262);
+  display: flex;
+}
+
+/* ── Content area (all pages) ── */
+#kc-content {
+  text-align: left;
+}
+#kc-content-wrapper {
+  margin-top: 0;
+}
+#kc-content p,
+p.instruction {
+  margin: 0 0 14px;
+  color: var(--em-text);
+  font-size: 14px;
+}
+#kc-content h2,
+#kc-content h3 {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+#kc-content a,
+.em-link {
+  color: var(--primary, #FD6262);
+  text-decoration: none;
+}
+#kc-content a:hover,
+.em-link:hover {
+  color: var(--primary, #FD6262);
+  text-decoration: underline;
+}
+#kc-content ul,
+#kc-content ol {
+  color: var(--em-text);
+}
+
+/* ── Alert ── */
+.alert,
+.pf-c-alert {
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-bottom: 20px;
+  text-align: left;
+  border: none;
+  box-shadow: none;
+}
+.alert-error   { background: #fdecea; color: #c0392b; }
+.alert-warning { background: #fff8e1; color: #856404; }
+.alert-info    { background: #e8f4fd; color: #0c5460; }
+.alert-success { background: #e9f7ef; color: #155724; }
+.pf-c-alert .pf-c-alert__title,
+.pf-c-alert .pf-c-alert__description { color: inherit; }
+
+/* ── Form layout: neutralise PatternFly/Bootstrap grid gutters inside the card ── */
+#kc-content .form-group,
+#kc-content .row {
+  margin-left: 0;
+  margin-right: 0;
+}
+#kc-content [class*="col-xs-"],
+#kc-content [class*="col-sm-"],
+#kc-content [class*="col-md-"],
+#kc-content [class*="col-lg-"] {
+  float: none;
+  width: auto;
+  margin-left: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+.form-group {
+  text-align: left;
+  margin-bottom: 18px;
+}
+.form-group label,
+#kc-content label,
+.pf-c-form__label,
+.pf-c-form__label-text,
+.control-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  margin-bottom: 7px;
+}
+
+/* ── Inputs ── */
+.input-wrapper {
+  position: relative;
+}
+.input-wrapper input,
+#kc-content input[type="text"],
+#kc-content input[type="email"],
+#kc-content input[type="password"],
+#kc-content input[type="tel"],
+#kc-content input[type="number"],
+#kc-content select,
+#kc-content textarea,
+.pf-c-form-control,
+.form-control {
+  width: 100%;
+  height: auto;
+  padding: 13px 14px;
+  background-color: var(--em-input);
+  border: 1.5px solid transparent;
+  border-radius: 7px;
+  font-size: 14px;
+  color: var(--em-text);
+  outline: none;
+  box-shadow: none;
+  transition: border-color 0.18s;
+}
+.input-wrapper input {
+  padding-right: 44px;
+}
+.input-wrapper input::placeholder,
+.pf-c-form-control::placeholder {
+  color: #C4C4C4;
+}
+.input-wrapper input:focus,
+#kc-content input:focus,
+#kc-content select:focus,
+#kc-content textarea:focus,
+.pf-c-form-control:focus {
+  border-color: var(--primary, #FD6262);
+  background-color: var(--em-input);
+}
+#kc-content input[aria-invalid="true"],
+.pf-c-form-control[aria-invalid="true"] {
+  border-color: #e5534b;
+}
+.input-icon {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--primary, #FD6262);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+/* PatternFly input group (e.g. password + show/hide button on update-password) */
+.pf-c-input-group {
+  display: flex;
+}
+.pf-c-input-group .pf-c-form-control {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.pf-c-input-group .pf-c-button.pf-m-control {
+  background: var(--em-input);
+  border: none;
+  border-left: 1px solid var(--em-border);
+  border-radius: 0 7px 7px 0;
+  color: var(--em-text-muted);
+  padding: 0 14px;
+}
+.pf-c-input-group .pf-c-button.pf-m-control::after {
+  display: none;
+}
+
+/* Field-level validation messages */
+.field-error,
+.pf-c-form__helper-text.pf-m-error,
+.kc-feedback-text.required {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #ff8a80;
+}
+.pf-c-form__helper-text {
+  color: var(--em-text-muted);
+  font-size: 12px;
+}
+
+/* Checkboxes / radios */
+.form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: -4px 0 8px;
+  font-size: 13px;
+}
+#kc-content .remember-me,
+#kc-content .checkbox label,
+#kc-content .pf-c-check__label,
+#kc-content .pf-c-radio__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--em-text);
+  cursor: pointer;
+}
+#kc-content input[type="checkbox"],
+#kc-content input[type="radio"] {
+  accent-color: var(--primary, #FD6262);
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+/* ── Buttons ── */
+.btn-login,
+.pf-c-button.em-btn-primary,
+#kc-content input[type="submit"].em-btn-primary {
+  width: 100%;
+  padding: 15px;
+  background: var(--primary, #FD6262);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background-color 0.18s;
+  letter-spacing: 0.2px;
+  text-shadow: none;
+  box-shadow: none;
+}
+.btn-login:hover,
+.btn-login:focus-visible,
+.pf-c-button.em-btn-primary:hover,
+.pf-c-button.em-btn-primary:focus-visible {
+  background: var(--primary-hover, #e05858);
+  color: #fff;
+}
+.pf-c-button.em-btn-primary::after,
+.pf-c-button.em-btn-secondary::after {
+  display: none;
+}
+.btn-secondary,
+.pf-c-button.em-btn-secondary,
+.btn-default.em-btn-secondary {
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  background-image: none;
+  color: var(--em-text);
+  border: 1.5px solid var(--em-border);
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.18s, border-color 0.18s;
+  text-shadow: none;
+  box-shadow: none;
+}
+.btn-secondary:hover,
+.pf-c-button.em-btn-secondary:hover,
+.btn-default.em-btn-secondary:hover {
+  background: rgba(255, 255, 255, .06);
+  border-color: rgba(255, 255, 255, .25);
+  color: #fff;
+}
+/* Stock pages float buttons right inside .form-actions; stack them instead */
+.card-pf form.form-actions .btn,
+#kc-content form.form-actions .btn,
+#kc-content form.form-actions .pf-c-button {
+  float: none;
+  margin-left: 0;
+}
+#kc-form-buttons {
+  margin-top: 20px;
+}
+#kc-form-buttons > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* "Try another way", registration link, info area */
+#try-another-way {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 13px;
+}
+/* #kc-info prefix: beats the parent login.css (#kc-info { margin: 20px -40px -30px }) */
+#kc-info.info-area {
+  margin: 22px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--em-border);
+  text-align: center;
+  font-size: 13px;
+  color: var(--em-text-muted);
+}
+
+/* ── Consent (login-oauth-grant.ftl) ── */
+.consent-intro {
+  color: var(--em-text-muted) !important;
+}
+/* #kc-oauth prefix: beats the parent login.css (#kc-oauth ul / li) */
+#kc-oauth .consent-scopes {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 4px 16px;
+  background: var(--em-input);
+  border-radius: 8px;
+}
+#kc-oauth .consent-scopes li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  font-size: 14px;
+  border-top: 1px solid var(--em-border);
+}
+#kc-oauth .consent-scopes li:first-child {
+  border-top: none;
+}
+.consent-scopes svg {
+  flex: none;
+  color: var(--primary, #FD6262);
+}
+.consent-legal {
+  font-size: 13px !important;
+  color: var(--em-text-muted) !important;
+}
+.consent-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.consent-actions .btn-login,
+.consent-actions .btn-secondary {
+  margin-top: 0;
+}
+/* Accept is first in the DOM (so Enter accepts) but shown on the right */
+.consent-actions .btn-login     { order: 2; }
+.consent-actions .btn-secondary { order: 1; }
+
+/* ── Less common pages: OTP / select-authenticator / WebAuthn ── */
+.select-auth-box-parent {
+  border-top-color: var(--em-border) !important;
+  color: var(--em-text);
+}
+.select-auth-box-parent:hover {
+  background-color: rgba(255, 255, 255, .05) !important;
+}
+.select-auth-box-headline {
+  color: var(--primary, #FD6262) !important;
+}
+.select-auth-box-desc,
+.select-auth-box-arrow,
+.select-auth-box-icon {
+  color: var(--em-text-muted) !important;
+}
+.pf-c-tile {
+  background: var(--em-input);
+  color: var(--em-text);
+  border-radius: 7px;
+}
+.pf-c-tile__title {
+  color: var(--em-text);
+}
+#kc-totp-secret-key {
+  border-radius: 6px;
+}
+.kc-recovery-codes-list {
+  border-color: var(--em-border) !important;
+}
+.kc-recovery-codes-list li span {
+  color: var(--em-text-muted) !important;
+}
+
+/* ── Locale selector ── */
+.locale-selector {
+  position: absolute;
+  top: -34px;
+  right: 0;
+  z-index: 10;
+}
+.locale-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--em-input);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #ccc;
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 5px 9px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+.locale-trigger:hover {
+  background: color-mix(in srgb, #0f1526 85%, #000);
+  color: #fff;
+}
+.locale-trigger .chevron {
+  transition: transform 0.2s;
+}
+.locale-trigger[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+.locale-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  margin: 0;
+  padding: 0;
+  background: var(--em-surface);
+  border: 1px solid var(--em-border);
+  border-radius: 7px;
+  list-style: none;
+  min-width: 130px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  text-align: left;
+}
+.locale-dropdown.open {
+  display: block;
+}
+.locale-dropdown li a {
+  display: block;
+  padding: 9px 14px;
+  font-size: 13px;
+  color: #ccc;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.12s, color 0.12s;
+}
+.locale-dropdown li a:hover {
+  background: color-mix(in srgb, #1a2236 85%, #000);
+  color: #fff;
+}
+.locale-dropdown li[aria-selected="true"] a {
+  color: var(--primary, #FD6262);
+  font-weight: 600;
+}
+
+/* ── SSO providers ── */
+.sso-section {
+  margin-top: 22px;
+}
+.sso-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.sso-divider::before,
+.sso-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--em-border);
+}
+.sso-divider span {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.sso-providers {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+#kc-content a.sso-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--em-border);
+  border-radius: 7px;
+  color: #e0e0e0;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+#kc-content a.sso-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+/* ── Phone ── */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 24px 16px;
+  }
+  .brand h1 {
+    font-size: 24px;
+  }
+  .consent-actions {
+    grid-template-columns: 1fr;
+  }
+  /* Stacked: Accept on top */
+  .consent-actions .btn-login { order: 0; }
+}
