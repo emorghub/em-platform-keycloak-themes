@@ -13,6 +13,10 @@
 <#if !brandColor?matches(r"#[0-9a-fA-F]{3,8}|rgba?\([0-9.,%\s]+\)")>
   <#assign brandColor = 'rgb(253, 98, 98)'>
 </#if>
+<#-- With a client colour, the default logo and the background are recoloured to match.
+     A client's own brand.logoUrl is shown as it is. -->
+<#assign isRecolored = brandColor != 'rgb(253, 98, 98)'>
+<#assign tintLogo = isRecolored && !(client.attributes['brand.logoUrl'])?has_content>
 
 <#macro registrationLayout bodyClass="" displayInfo=false displayMessage=true displayRequiredFields=false>
 <!DOCTYPE html>
@@ -38,6 +42,7 @@
       --primary:       ${brandColor};
       --primary-hover: color-mix(in srgb, ${brandColor} 85%, #000);
       --bg-url: url('${url.resourcesPath}/img/bg-pattern-em.png');
+      --logo-url: url('${url.resourcesPath}/img/logo.svg');
     }
   </style>
   <#if properties.scripts?has_content>
@@ -68,7 +73,7 @@
   </script>
   </#if>
 </head>
-<body class="em-body ${bodyClass}">
+<body class="em-body ${bodyClass}<#if isRecolored> em-recolor</#if>">
 <div class="login-card">
 
   <#-- ── Language selector (top-right corner) ── -->
@@ -96,7 +101,11 @@
   </#if>
 
   <div class="logo">
+    <#if tintLogo>
+    <span class="logo-tinted" role="img" aria-label="${brandName} logo"></span>
+    <#else>
     <img src="${brandLogo}" alt="${brandName} logo">
+    </#if>
   </div>
 
   <header class="brand">

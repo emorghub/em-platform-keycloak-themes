@@ -232,6 +232,9 @@ any are missing or empty. Because it is the shared layout, the branding applies 
 <#assign brandLogo  = brandAttr('brand.logoUrl',      url.resourcesPath + '/img/logo.svg')>
 ```
 
+A client colour also recolors the background pattern and the default logo. A logo set with
+`brand.logoUrl` is shown unchanged.
+
 `brand.primaryColor` must be a hex (`#3B82F6`) or `rgb()`/`rgba()` value; anything else is
 ignored and the default color is used.
 
