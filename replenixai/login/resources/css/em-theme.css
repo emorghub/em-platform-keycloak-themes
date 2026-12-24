@@ -30,6 +30,8 @@ body.em-body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   font-size: 14px;
   line-height: 1.5;
+  /* PatternFly fixes the height at 100%, which cuts off the top of a tall card */
+  height: auto;
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -197,11 +199,17 @@ p.instruction {
 .pf-c-form__label,
 .pf-c-form__label-text,
 .control-label {
-  display: block;
+  /* inline-block keeps Keycloak's "*" (a sibling of the label) on the same line */
+  display: inline-block;
   font-size: 14px;
   font-weight: 500;
   color: #fff;
   margin-bottom: 7px;
+}
+
+/* PatternFly 3 right-aligns labels in .form-horizontal */
+#kc-content .control-label {
+  text-align: start;
 }
 
 /* ── Inputs ── */
@@ -238,7 +246,7 @@ p.instruction {
   color: #C4C4C4;
 }
 .input-wrapper input:focus,
-#kc-content input:focus,
+#kc-content input:not([type="submit"]):not([type="button"]):focus,
 #kc-content select:focus,
 #kc-content textarea:focus,
 .pf-c-form-control:focus {
@@ -262,6 +270,7 @@ p.instruction {
 /* PatternFly input group (e.g. password + show/hide button on update-password) */
 .pf-c-input-group {
   display: flex;
+  background: transparent;
 }
 .pf-c-input-group .pf-c-form-control {
   border-top-right-radius: 0;
@@ -321,6 +330,11 @@ p.instruction {
   width: 16px;
   height: 16px;
   margin: 0;
+}
+
+/* Stock checkboxes are absolutely positioned and would sit on top of their text */
+#kc-content .checkbox input[type="checkbox"] {
+  position: static;
 }
 
 /* ── Buttons ── */
@@ -417,6 +431,12 @@ p.instruction {
 }
 
 /* ── Consent (login-oauth-grant.ftl) ── */
+.consent-client-logo {
+  display: block;
+  max-width: 100%;
+  max-height: 64px;
+  margin: 0 auto 16px;
+}
 .consent-intro {
   color: var(--em-text-muted) !important;
 }
@@ -492,6 +512,29 @@ p.instruction {
 }
 .kc-recovery-codes-list li span {
   color: var(--em-text-muted) !important;
+}
+
+/* Stock pages with light boxes or their own colours */
+#kc-content .pf-c-alert__description p {
+  color: #333;
+}
+#kc-content .alert .pficon {
+  position: static;
+  margin-right: 8px;
+}
+/* !important: these two pages set the colour and margin inline */
+#kc-content .form-vertical ul {
+  color: var(--em-text) !important;
+}
+#kc-content .form-vertical button[name="cancel-aia"] {
+  margin-left: 0 !important;
+}
+#kc-content .kc-recovery-codes-actions .pf-c-button {
+  color: var(--primary, #FD6262);
+}
+#kc-totp-secret-key {
+  display: inline-block;
+  padding: 10px 12px;
 }
 
 /* ── Locale selector ── */

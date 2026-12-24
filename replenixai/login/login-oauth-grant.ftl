@@ -5,6 +5,9 @@
     ${msg("oauthGrantTitle", clientLabel)}
   <#elseif section = "form">
     <div id="kc-oauth" class="consent">
+      <#if client.attributes.logoUri??>
+      <img class="consent-client-logo" src="${client.attributes.logoUri}" alt="${clientLabel}">
+      </#if>
       <p class="consent-intro">${msg("oauthGrantRequest")}</p>
 
       <#if oauth.clientScopesRequested??>
